@@ -180,8 +180,10 @@
     <section id="projects" class="c-dash" aria-labelledby="projects-h">
       <div class="head"><h2 id="projects-h">Projects</h2><img class="doodle host" src="assets/crew/dash.webp" data-blink="assets/crew/dash-blink.webp" width="95" height="160" alt=""></div>
       <ul class="list prose">
-        <li><a class="t mk" href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener">AetherShell</a><span class="date">2026</span>
-          <p class="d">Draw on a Nintendo DSi and see it in AR on an iPhone. <img class="mark star" src="assets/marks/star.webp" width="64" height="60" alt="">Featured on <a href="https://hackaday.com/2026/01/25/augmented-reality-project-utilizes-the-ancient-nintendo-dsi/" target="_blank" rel="noopener">Hackaday</a> and released on the <a href="https://apps.apple.com/us/app/aethershell/id6757910723" target="_blank" rel="noopener">App Store</a>.</p>
+        <li class="feature">
+          <a class="t mk" href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener">AetherShell</a><span class="date">2026 – now</span>
+          <p class="k">Creator and maintainer, open source</p>
+          <p class="lede">Draw on a Nintendo DSi and your drawing comes alive in AR on your iPhone, as an animation pinned to a real surface in your room. <img class="mark star" src="assets/marks/star.webp" width="64" height="60" alt="">Featured on Hackaday.</p>
           <div class="media">
             <a class="video" href="https://www.youtube.com/watch?v=I389PbAJmVE" target="_blank" rel="noopener" data-yt="I389PbAJmVE" aria-label="Play the AetherShell demo video (YouTube)">
               <img src="https://i.ytimg.com/vi_webp/I389PbAJmVE/maxresdefault.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
@@ -190,9 +192,19 @@
             <a class="press" href="https://hackaday.com/2026/01/25/augmented-reality-project-utilizes-the-ancient-nintendo-dsi/" target="_blank" rel="noopener">
               <span class="press-src">Hackaday, January 2026</span>
               <span class="press-title">Augmented Reality Project Utilizes The Nintendo DSi</span>
+              <span class="press-quote">“We love to see more.”</span>
               <span class="press-more">Read the article</span>
             </a>
-          </div></li>
+          </div>
+          <div class="about">
+            <p>I built the first version in five days and released it for macOS on January 18, 2026. A week later Hackaday wrote about it.</p>
+            <p>A homebrew app on the DSi, written in C++, streams your stylus strokes to a Spring Boot hub on your computer. A Python vision engine cleans up the strokes, redraws them as an image, and uses Gemini to work out what you drew. The iPhone app, built in Swift with ARKit, pairs with the hub by scanning a QR code and plays the drawing on a real surface.</p>
+            <p>The DSi is a handheld from 2008 and its Wi-Fi is unreliable, so the stylus points stream over UDP, and the stray points its slow processor throws when it lags get filtered out to keep lines continuous. It also can't get past the warning pages tunnelling services show, so custom HTTP headers get it through and the hub handles the encryption for it.</p>
+            <p>It's open source under the MIT licence, and I'm its only maintainer. I review every pull request myself. This month I went back through the whole codebase and filed over 70 issues for what needs fixing, and I'm working through them, starting with CI, which now builds every pull request and only releases from tags. Windows and Linux builds and an Android app are on the roadmap.</p>
+          </div>
+          <p class="links"><a href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener">Source on GitHub</a><a href="https://apps.apple.com/us/app/aethershell/id6757910723" target="_blank" rel="noopener">iPhone app</a><a href="https://github.com/das-bhaskar/AetherShell/releases/latest" target="_blank" rel="noopener">Download for macOS</a></p>
+          <p class="tags">C++, Swift, ARKit, Java, Spring Boot, Python, Gemini</p>
+        </li>
         <li><a class="t mk" href="https://github.com/das-bhaskar/Conco-ordinates" target="_blank" rel="noopener">Conco-ordinates</a><span class="date">2026</span>
           <p class="d">A campus navigation app for Concordia. I led the team of 12, built the indoor and outdoor routing myself, and tracked down the crashes that came from fast location updates.</p></li>
         <li><a class="t mk" href="https://github.com/das-bhaskar/ShareCycle" target="_blank" rel="noopener">ShareCycle</a><span class="date">2025</span>
