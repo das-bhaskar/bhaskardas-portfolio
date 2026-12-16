@@ -9,6 +9,25 @@
     set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
   };
 
+  /* ---------- Demo video: load YouTube only when someone presses play ---------- */
+  document.querySelectorAll("a.video[data-yt]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+      e.preventDefault();
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.yt)}?autoplay=1&rel=0`;
+      frame.title = "AetherShell demo video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      const box = document.createElement("div");
+      box.className = "video";
+      box.appendChild(frame);
+      link.replaceWith(box);
+      frame.focus();
+    });
+  });
+
   /* ---------- The crew blinks now and then ---------- */
   const blinkers = [];
   document.querySelectorAll("img[data-blink]").forEach((img) => {
