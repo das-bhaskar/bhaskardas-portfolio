@@ -111,7 +111,6 @@ a:focus-visible, button:focus-visible, .mode input:focus-visible + label {
 .c-dash { --tint: #cdbde4; }
 .c-tock { --tint: #ade0d2; }
 .c-nosh { --tint: #fdc49c; }
-.c-grey { --tint: #e8e8e8; }
 
 /* ---------- Layout ---------- */
 .page {

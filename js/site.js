@@ -16,7 +16,7 @@
       e.preventDefault();
       const frame = document.createElement("iframe");
       frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.yt)}?autoplay=1&rel=0`;
-      frame.title = "AetherShell demo video";
+      frame.title = link.dataset.title || "Video";
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
       frame.referrerPolicy = "strict-origin-when-cross-origin";
