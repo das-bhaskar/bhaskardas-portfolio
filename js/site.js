@@ -36,12 +36,27 @@
       if (a.hash === "#" + id) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
     });
+    // A click marks its section straight away, even when the page can't scroll to it
+    // (the last sections share the screen). The pick holds until the visitor scrolls themselves.
+    let picked = false;
+    const release = () => { picked = false; };
+    ["wheel", "touchmove"].forEach((t) => addEventListener(t, release, { passive: true }));
+    addEventListener("keydown", (e) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) release();
+    });
+    navLinks.forEach((a) => a.addEventListener("click", () => {
+      setCurrent(a.hash.slice(1));
+      picked = true;
+    }));
+
     const io = new IntersectionObserver((entries) => {
+      if (picked) return;
       entries.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id); });
     }, { rootMargin: "-35% 0px -60% 0px" });
     sections.forEach((s) => io.observe(s));
     // At the very bottom the last section may never cross the line.
     addEventListener("scroll", () => {
+      if (picked) return;
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) setCurrent(sections[sections.length - 1].id);
     }, { passive: true });
   }
