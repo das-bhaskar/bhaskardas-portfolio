@@ -164,17 +164,41 @@
         </ul>
       </article>
 
-      <article class="job jio">
+      <article class="job jio prose">
         <div class="job-top"><h3>Reliance Jio</h3><span class="date">May – Jul 2024</span></div>
         <p class="role">Software Engineering Intern, Speech Systems and AI, Mumbai</p>
         <p>I built a pipeline that takes a webcam recording, works out who is speaking when, and writes captions with each speaker's name on them.</p>
-        <p>It cuts the audio into short overlapping windows, turns each one into a voice embedding with NVIDIA's TitaNet model, and clusters the windows by speaker. Each cluster is matched by cosine similarity against voices recorded ahead of time, so the captions name the person talking. Back-to-back windows from the same person are merged into one segment, and each segment goes to Whisper for the text.</p>
-        <p>The recordings were noisy and the volume was all over the place, which hurt Whisper's accuracy. I resampled everything to 16 kHz and boosted the volume 7 times, but only on the parts a voice activity detector marked as speech, so the noise in the quiet gaps didn't get louder too. The transcripts got much more reliable after that.</p>
-        <p>I also put a small web app on top, where you upload a video or audio file, read the labelled transcript with timestamps, and search it for a word.</p>
-        <p class="tags">Python, PyTorch, NVIDIA NeMo, Whisper, scikit-learn, Streamlit</p>
+
+        <ul class="stories">
+          <li class="story s-diar">
+            <p class="short">It tells voices apart with NVIDIA's TitaNet model, so the captions name the person talking.</p>
+            <div class="full">
+              <p>It cuts the audio into short overlapping windows, turns each one into a voice embedding with NVIDIA's TitaNet model, and clusters the windows by speaker. Each cluster is matched by cosine similarity against voices recorded ahead of time, so the captions name the person talking. Back-to-back windows from the same person are merged into one segment, and each segment goes to Whisper for the text.</p>
+              <p class="tags">Python, PyTorch, NVIDIA NeMo, scikit-learn</p>
+            </div>
+          </li>
+          <li class="story s-gain">
+            <p class="short">The recordings were noisy, so I boosted the volume only where someone was talking, and the transcripts got much more reliable.</p>
+            <div class="full">
+              <p>The recordings were noisy and the volume was all over the place, which hurt Whisper's accuracy. I resampled everything to 16 kHz and boosted the volume 7 times, but only on the parts a voice activity detector marked as speech, so the noise in the quiet gaps didn't get louder too. The transcripts got much more reliable after that.</p>
+              <p class="tags">Whisper, torchaudio</p>
+            </div>
+          </li>
+          <li class="story s-app">
+            <p class="short">I put a small web app on top for uploading a recording and searching its transcript.</p>
+            <div class="full">
+              <p>I also put a small web app on top, where you upload a video or audio file, read the labelled transcript with timestamps, and search it for a word.</p>
+              <p class="tags">Streamlit</p>
+            </div>
+          </li>
+        </ul>
       </article>
 
-      <p class="before">Before Concordia I was joint general secretary of MPSTME's MUN society in Mumbai, and represented India at Harvard WorldMUN in Taiwan.</p>
+      <article class="job mun">
+        <div class="job-top"><h3>MPSTME MUN Society</h3><span class="date">2023 – 2024</span></div>
+        <p class="role">Joint General Secretary, Mumbai</p>
+        <p>I ran research and operations for Mumbai MUN, and represented India at Harvard WorldMUN in Taiwan.</p>
+      </article>
     </section>
 
     <section id="projects" class="c-dash" aria-labelledby="projects-h">

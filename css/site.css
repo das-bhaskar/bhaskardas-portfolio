@@ -172,7 +172,6 @@ h2 { font: 500 16px/1.65 var(--sans); color: var(--grey); margin: 0; }
 .job h3 { font: 500 16px/1.65 var(--sans); margin: 0; }
 .job .role { margin: 0 0 14px; color: var(--grey); }
 .job p { margin: 0 0 14px; }
-.before { color: var(--grey); margin: 0; }
 
 /* The stories sit inside the job: indented behind a line that runs down from it. */
 .stories { list-style: none; margin: 22px 0 0; padding: 0 0 0 22px; border-left: 2px solid #dedede; }
