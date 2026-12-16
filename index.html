@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=202612161759">
+<link rel="stylesheet" href="css/site.css?v=202612161800">
 <script>
   // Doodle mode: ?mode=doodle (or ?mode=retro) turns it on, ?mode=plain turns it off, and the choice is remembered.
   try {
@@ -32,7 +32,7 @@
     if (localStorage.getItem("mode") === "doodle") document.documentElement.classList.add("doodle-on");
   } catch (e) {}
 </script>
-<script src="js/site.js?v=202612161759" defer></script>
+<script src="js/site.js?v=202612161800" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -123,11 +123,11 @@
             </div>
           </li>
           <li class="story s-agent">
-            <p class="short">I made the AI assistant stop guessing email addresses, and taught it to write Word, PowerPoint, PDF and Excel files.</p>
+            <p class="short">I fixed the AI assistant inventing email addresses, and added document generation for Word, PowerPoint, PDF and Excel.</p>
             <div class="full">
-              <p>People describe an automation in plain words and the assistant builds it. It used to make up email addresses it didn't have and ask people things they'd already told it, so I fixed both. Prompt changes have to pass a set of test cases I wrote before they ship, and one fix took a check from failing most runs to passing nearly all of them.</p>
-              <p>I taught it to write Word, PowerPoint, PDF and Excel files and to remember what it learns, and brought it into Slack and Teams. Anything it does there that would change a record waits for someone to approve it.</p>
-              <p>It was resending whole files with every message, which made even a one-line question expensive. I stopped that, and built tracking for what each AI call costs.</p>
+              <p>The assistant builds workflow automations from plain-language requests. I fixed two problems in how it behaved: it invented email addresses it didn't have, and it asked people for details they had already given. I wrote evaluation tests that every prompt change must pass before release. One change raised a check from failing most runs to passing nearly all of them.</p>
+              <p>I added document generation for Word, PowerPoint, PDF and Excel, memory across conversations, and Slack and Teams integrations. Any action from Slack or Teams that would change a record requires approval first.</p>
+              <p>I found it was resending entire files with every message, which made even short questions expensive, and fixed it. I also built per-call cost tracking for AI usage.</p>
               <p class="tags">Python, LLM tool calling, evals, RAG</p>
             </div>
           </li>
