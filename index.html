@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=202612161718">
+<link rel="stylesheet" href="css/site.css?v=20261216172109">
 <script>
   // Doodle mode: ?mode=doodle (or ?mode=retro) turns it on, ?mode=plain turns it off, and the choice is remembered.
   try {
@@ -32,7 +32,7 @@
     if (localStorage.getItem("mode") === "doodle") document.documentElement.classList.add("doodle-on");
   } catch (e) {}
 </script>
-<script src="js/site.js?v=202612161718" defer></script>
+<script src="js/site.js?v=20261216172109" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -102,7 +102,7 @@
             <p class="short">I built a lot of the board where teams track each contract they're going after.</p>
             <div class="full">
               <p>I built a lot of the board where teams track each contract they're going after, with owners, sharing, tasks, comments and mentions. I added deal values and win odds, custom fields, and how long each contract spends in a stage, and redesigned its overview and task pages.</p>
-              <p>I also moved company profiles from belonging to one person to belonging to the whole organisation, along with the scripts that moved everyone's existing data, and made it possible for one organisation to keep several company profiles.</p>
+              <p>I also moved company profiles from belonging to one person to belonging to the whole organization, along with the scripts that moved everyone's existing data, and made it possible for one organization to keep several company profiles.</p>
               <p class="tags">React, TypeScript, FastAPI, PostgreSQL</p>
             </div>
           </li>
@@ -118,7 +118,7 @@
             <p class="short">I'm responsible for the automations interface, where people build workflows on a canvas or have the AI assistant build them.</p>
             <div class="full">
               <p>I'm responsible for the automations interface, where people build workflows on a canvas or have the AI assistant build one for them. I redesigned how each step is edited, and added undo and redo and a live view of a workflow as it runs. There was no way to change what starts a workflow, so I added one.</p>
-              <p>On the back end, I made email steps send only from the creator's own mailbox and only to people in their organisation. I also stress-tested the engine that runs automations, fixed what turned up, and ran the release checks.</p>
+              <p>On the back end, I made email steps send only from the creator's own mailbox and only to people in their organization. I also stress-tested the engine that runs automations, fixed what turned up, and ran the release checks.</p>
               <p class="tags">React, TypeScript, React Flow, Python</p>
             </div>
           </li>
@@ -156,7 +156,7 @@
           <li class="story s-bugs">
             <p class="short">I've fixed a lot of bugs across the whole product, working through the error reports in batches.</p>
             <div class="full">
-              <p>I did a big cleanup of the error reports in both the app and the backend, and I keep going back through them in batches. The fixes run from syncs stuck retrying the same failed request to an alert email that crashed the code sending it. For each one I show the bug happening first and gone after.</p>
+              <p>I did a big cleanup of the error reports in both the front end and the back end, and I keep going back through them in batches. The fixes run from syncs stuck retrying the same failed request to an alert email that crashed the code sending it. For each one I show the bug happening first and gone after.</p>
               <p>I also write the test plans for new features.</p>
               <p class="tags">Python, TypeScript, Sentry</p>
             </div>
@@ -180,7 +180,7 @@
           <li class="story s-gain">
             <p class="short">The recordings were noisy, so I boosted the volume only where someone was talking, and the transcripts got much more reliable.</p>
             <div class="full">
-              <p>The recordings were noisy and the volume was all over the place, which hurt Whisper's accuracy. I resampled everything to 16 kHz and boosted the volume 7 times, but only on the parts a voice activity detector marked as speech, so the noise in the quiet gaps didn't get louder too. The transcripts got much more reliable after that.</p>
+              <p>The recordings were noisy and the volume was all over the place, which hurt Whisper's accuracy. I resampled everything to 16 kHz and made it seven times louder, but only on the parts a voice activity detector marked as speech, so the noise in the quiet gaps didn't get louder too. The transcripts got much more reliable after that.</p>
               <p class="tags">Whisper, torchaudio</p>
             </div>
           </li>
@@ -200,7 +200,7 @@
       <ul class="list prose">
         <li class="feature">
           <a class="t mk" href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener">AetherShell</a><span class="date">2026 – now</span>
-          <p class="k">Creator and maintainer, open source</p>
+          <p class="role">Creator and Maintainer, open source</p>
           <p class="lede">Draw on a Nintendo DSi and your drawing comes alive in AR on your iPhone, as an animation pinned to a real surface in your room. <img class="mark star" src="assets/marks/star.webp" width="64" height="60" alt="">Featured on Hackaday.</p>
           <div class="media">
             <a class="video" href="https://www.youtube.com/watch?v=I389PbAJmVE" target="_blank" rel="noopener" data-yt="I389PbAJmVE" aria-label="Play the AetherShell demo video (YouTube)">
@@ -214,14 +214,36 @@
               <span class="press-more">Read the article</span>
             </a>
           </div>
-          <div class="about">
-            <p>I built the first version in five days and released it for macOS on January 18, 2026. A week later Hackaday wrote about it.</p>
-            <p>A homebrew app on the DSi, written in C++, streams your stylus strokes to a Spring Boot hub on your computer. A Python vision engine cleans up the strokes, redraws them as an image, and uses Gemini to work out what you drew. The iPhone app, built in Swift with ARKit, pairs with the hub by scanning a QR code and plays the drawing on a real surface.</p>
-            <p>The DSi is a handheld from 2008 and its Wi-Fi is unreliable, so the stylus points stream over UDP, and the stray points its slow processor throws when it lags get filtered out to keep lines continuous. It also can't get past the warning pages tunnelling services show, so custom HTTP headers get it through and the hub handles the encryption for it.</p>
-            <p>It's open source under the MIT licence, and I'm its only maintainer. I review every pull request myself. This month I went back through the whole codebase and filed over 70 issues for what needs fixing, and I'm working through them, starting with CI, which now builds every pull request and only releases from tags. Windows and Linux builds and an Android app are on the roadmap.</p>
-          </div>
+          <ul class="stories">
+            <li class="story s-ship">
+              <p class="short">I built the first version in five days and released it for macOS on January 18, 2026.</p>
+              <div class="full">
+                <p>I built the first version in five days and released it for macOS on January 18, 2026. A week later Hackaday wrote about it.</p>
+              </div>
+            </li>
+            <li class="story s-how">
+              <p class="short">A C++ app on the DSi streams your strokes to a hub on your computer, and the iPhone app plays them back in AR.</p>
+              <div class="full">
+                <p>A homebrew app on the DSi, written in C++, streams your stylus strokes to a Spring Boot hub on your computer. A Python vision engine cleans up the strokes, redraws them as an image, and uses Gemini to work out what you drew. The iPhone app, built in Swift with ARKit, pairs with the hub by scanning a QR code and plays the drawing on a real surface.</p>
+                <p class="tags">C++, Java, Spring Boot, Python, Gemini, Swift, ARKit</p>
+              </div>
+            </li>
+            <li class="story s-dsi">
+              <p class="short">I had to work around the DSi's unreliable Wi-Fi, its slow processor and the warning pages it can't get past.</p>
+              <div class="full">
+                <p>The DSi is a handheld from 2008 and its Wi-Fi is unreliable, so the stylus points stream over UDP, and the stray points its slow processor throws when it lags get filtered out to keep lines continuous. It also can't get past the warning pages tunnelling services show, so custom HTTP headers get it through and the hub handles the encryption for it.</p>
+                <p class="tags">UDP, HTTP, SSL termination</p>
+              </div>
+            </li>
+            <li class="story s-maint">
+              <p class="short">It's open source and I'm its only maintainer, working through more than 70 issues from a full review of the code.</p>
+              <div class="full">
+                <p>It's open source under the MIT licence, and I'm its only maintainer. I review every pull request myself. I went back through the whole codebase and filed more than 70 issues for what needs fixing, and I'm working through them, starting with CI, which now builds every pull request and only releases from tags. Windows and Linux builds and an Android app are on the roadmap.</p>
+                <p class="tags">GitHub Actions, devkitARM</p>
+              </div>
+            </li>
+          </ul>
           <p class="links"><a href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener">Source on GitHub</a><a href="https://apps.apple.com/us/app/aethershell/id6757910723" target="_blank" rel="noopener">iPhone app</a><a href="https://github.com/das-bhaskar/AetherShell/releases/latest" target="_blank" rel="noopener">Download for macOS</a></p>
-          <p class="tags">C++, Swift, ARKit, Java, Spring Boot, Python, Gemini</p>
         </li>
         <li><a class="t mk" href="https://github.com/das-bhaskar/Conco-ordinates" target="_blank" rel="noopener">Conco-ordinates</a><span class="date">2026</span>
           <p class="d">A campus navigation app for Concordia. I led the team of 12, built the indoor and outdoor routing myself, and tracked down the crashes that came from fast location updates.</p></li>
@@ -240,7 +262,7 @@
       <div class="head"><h2 id="skills-h">Skills</h2><img class="doodle host" src="assets/crew/tock.webp" data-blink="assets/crew/tock-blink.webp" width="160" height="146" alt=""></div>
       <dl>
         <div><dt>Languages</dt><dd>Python, TypeScript, Java, Kotlin, Swift, C, C++, SQL</dd></div>
-        <div><dt>Backend and data</dt><dd>FastAPI, Spring Boot, PostgreSQL, Redis, Elasticsearch, OAuth 2.0, webhooks, Docker</dd></div>
+        <div><dt>Back end and data</dt><dd>FastAPI, Spring Boot, PostgreSQL, Redis, Elasticsearch, OAuth 2.0, webhooks, Docker</dd></div>
         <div><dt>Apps</dt><dd>React, Jetpack Compose, SwiftUI, ARKit</dd></div>
         <div><dt>AI</dt><dd>LLM tool calling, evals, RAG, speech-to-text, speaker diarization</dd></div>
         <div><dt>Testing and CI</dt><dd>JUnit, GitHub Actions, SonarQube</dd></div>
@@ -250,7 +272,7 @@
     <section id="contact" class="contact prose c-nosh" aria-labelledby="contact-h">
       <div class="head"><h2 id="contact-h">Contact</h2><img class="doodle host" src="assets/crew/nosh.webp" data-blink="assets/crew/nosh-blink.webp" width="131" height="160" alt=""></div>
       <p>The best way to reach me is email, at <a href="mailto:bhaskardasrj@gmail.com">bhaskardasrj@gmail.com</a>. I'm also on <a href="https://www.linkedin.com/in/bhaskardasrj" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/das-bhaskar" target="_blank" rel="noopener">GitHub</a>.</p>
-      <p class="grey">Outside work I make videos on my YouTube channel, <a href="https://www.youtube.com/@bhaskarcodes" target="_blank" rel="noopener">Bhaskar Codes</a>.<img class="mark heart" src="assets/marks/heart.webp" width="48" height="48" alt=""></p>
+      <p class="grey">Outside work, I make videos on my YouTube channel, <a href="https://www.youtube.com/@bhaskarcodes" target="_blank" rel="noopener">Bhaskar Codes</a>.<img class="mark heart" src="assets/marks/heart.webp" width="48" height="48" alt=""></p>
       <p class="grey">Before Concordia, I <mark class="hl">represented India at Harvard WorldMUN</mark> in Taiwan.</p>
     </section>
   </main>
@@ -263,8 +285,8 @@
     <li><kbd>G</kbd>GitHub</li>
     <li><kbd>L</kbd>LinkedIn</li>
     <li><kbd>E</kbd>Email</li>
-    <li><kbd>S</kbd>Short stories</li>
-    <li><kbd>F</kbd>Full stories</li>
+    <li><kbd>S</kbd>Short versions of every story</li>
+    <li><kbd>F</kbd>Full versions of every story</li>
     <li><kbd>D</kbd>Doodle mode on or off</li>
     <li><kbd>?</kbd>This list</li>
   </ul>

@@ -183,8 +183,8 @@ h2 { font: 500 16px/1.65 var(--sans); color: var(--grey); margin: 0; }
 .story .full p { margin: 0 0 10px; }
 .story .full p:last-child { margin-bottom: 0; }
 .tags { font: 400 14px/1.6 var(--mono); color: var(--grey); }
-#experience:has(#d-full:checked) .story .short { display: none; }
-#experience:has(#d-full:checked) .story .full { display: block; }
+body:has(#d-full:checked) .story .short { display: none; }
+body:has(#d-full:checked) .story .full { display: block; }
 
 /* One story at a time: with JavaScript on, each short line is a button that unfolds
    into its full story in place. The line swipes like a link on hover, a quiet "more"
@@ -222,8 +222,8 @@ h2 { font: 500 16px/1.65 var(--sans); color: var(--grey); margin: 0; }
 .story.open .full > :nth-child(n+4) { animation-delay: .18s; }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 .full:focus { outline: none; }
-#experience:has(#d-full:checked) .story::before { transform: scaleY(0); }
-#experience:has(#d-full:checked) .fold { display: none; }
+body:has(#d-full:checked) .story::before { transform: scaleY(0); }
+body:has(#d-full:checked) .fold { display: none; }
 
 .mode { border: 0; margin: 0; padding: 0; display: flex; gap: 4px; font-size: 14px; min-inline-size: 0; }
 .mode input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
@@ -247,12 +247,10 @@ h2 { font: 500 16px/1.65 var(--sans); color: var(--grey); margin: 0; }
 
 /* AetherShell gets the full write-up. */
 .list > li.feature { padding: 16px 0 20px; }
-.list .k { grid-column: 1 / -1; margin: 0 0 6px; font: 13px/1.6 var(--mono); color: var(--grey); }
+.list .role { grid-column: 1 / -1; margin: 0 0 8px; color: var(--grey); }
 .list .lede { grid-column: 1 / -1; margin: 0; }
-.list .about { grid-column: 1 / -1; margin-top: 14px; }
-.list .about p { margin: 0 0 12px; }
-.list .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 2px 0 8px; }
-.list .feature .tags { grid-column: 1 / -1; margin: 0; }
+.list .stories { grid-column: 1 / -1; margin: 18px 0 16px; }
+.list .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 4px; }
 .press-quote { color: var(--grey); font-style: italic; line-height: 1.45; }
 
 /* AetherShell: the demo video and the Hackaday write-up, side by side. */
@@ -347,7 +345,7 @@ dialog li kbd { flex: none; }
 }
 .doodle-on .stories {
   border-left: 3px solid transparent;
-  border-image: url("../assets/marks/box.webp") 0 0 0 22 / 0 0 0 3px stretch;
+  border-image: url("../assets/marks/box.webp") 22 0 22 22 / 0 0 0 3px stretch;
 }
 .doodle-on .story:first-child { border-top: 0; border-image: none; }
 .doodle-on .story:last-child {
