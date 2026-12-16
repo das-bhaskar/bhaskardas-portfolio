@@ -385,8 +385,9 @@ dialog li kbd { flex: none; }
 .doodle-on .s-agent .full p:first-child::after { width: 22px; height: 18px; margin-left: 8px; vertical-align: -1px; background-image: url("../assets/marks/tick.webp"); }
 .doodle-on .jio h3::after { width: 22px; height: 24px; margin-left: 8px; vertical-align: -4px; background-image: url("../assets/marks/notes.webp"); }
 .doodle-on .p-mudic .d::after { width: 46px; height: 24px; margin-left: 8px; vertical-align: -6px; background-image: url("../assets/marks/boom.webp"); }
-/* Dust kicked up behind Dash: low, small, cloud at his heel and streaks trailing left. */
-.doodle-on #projects .head::after { position: absolute; right: 42px; bottom: -1px; width: 17px; height: 21px; transform: rotate(68deg); background-image: url("../assets/marks/puff.webp"); }
+/* Dash runs left (his back leg kicks up on the right), so his dust sits on the right:
+   low, small, cloud at his back foot and streaks trailing right. */
+.doodle-on #projects .head::after { position: absolute; right: -8px; bottom: -1px; width: 17px; height: 21px; transform: scaleX(-1) rotate(68deg); background-image: url("../assets/marks/puff.webp"); }
 
 /* The crew sways a little. */
 @keyframes sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg) translateY(-2px); } }
