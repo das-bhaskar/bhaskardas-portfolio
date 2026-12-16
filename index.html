@@ -56,7 +56,6 @@
     <nav aria-label="Sections">
       <ul class="nav">
         <li><a class="mk c-peek" href="#experience">Experience</a></li>
-        <li><a class="mk c-doze" href="#writing">Writing</a></li>
         <li><a class="mk c-dash" href="#projects">Projects</a></li>
         <li><a class="mk c-tock" href="#skills">Skills</a></li>
         <li><a class="mk c-nosh" href="#contact">Contact</a></li>
@@ -93,15 +92,15 @@
       <article class="job prose">
         <div class="job-top"><h3>SamSearch</h3><span class="date">2026 – now</span></div>
         <p class="role">Software Engineer, Montreal</p>
-        <p>SamSearch is an AI startup that helps companies find and win government contracts. The team is small, so I've worked across most of the product. What I own is how it connects to the tools sales teams already use, and the AI agent that builds their workflow automations.</p>
+        <p>SamSearch is an AI startup that helps companies find and win government contracts. I've worked across most of the product, and most deeply on how it connects to the tools sales teams already use, and on the AI agent that builds their workflow automations.</p>
 
         <ul class="stories">
           <li class="story s-sync">
             <h4>Keeping two systems in sync without fighting each other</h4>
             <p class="short">One sync layer that every CRM plugs into. Salesforce went live in September; Pipedrive was rebuilt on its v2 API in December.</p>
             <div class="full">
-              <p>Customers run their deals in Salesforce, HubSpot or Pipedrive and wanted our pipeline board to match, in both directions. I built one OAuth and sync layer that every provider plugs into, so a new CRM is an adapter, not a project. The same layer later carried mail, calendar and cloud storage for Google and Microsoft.</p>
-              <p>The hard part was failure. A change that can't be applied is retried, then set aside where a person can see it, instead of retrying forever. Salesforce went live for its first customer in September. When Pipedrive retired its v1 API, I rebuilt that connector on v2 rather than patch it, and it went live in December.</p>
+              <p>A deal created or moved on our pipeline board reaches the customer's CRM, and edits made there come back. HubSpot, Salesforce and Pipedrive all run on one provider-generic OAuth and sync layer that I built, which later also carried mail, calendar and cloud storage for Google and Microsoft.</p>
+              <p>A change that can't be applied is retried a few times, then set aside where a person can see it and replay it, instead of retrying forever. Salesforce went live for its first customer in September. Every Pipedrive call was on its deprecated v1 API, so I rebuilt that connector on v2, and it went live in December.</p>
               <p class="tags">Python, FastAPI, OAuth 2.0, webhooks</p>
             </div>
           </li>
@@ -115,9 +114,9 @@
           </li>
           <li class="story s-agent">
             <h4>Measuring the AI agent instead of eyeballing it</h4>
-            <p class="short">Scored every instruction change against an answer key; one check went from 3 of 20 to 47 of 48.</p>
+            <p class="short">Instruction changes are scored against an answer key; one wording fix took a check from 3 of 20 to 47 of 48.</p>
             <div class="full">
-              <p>Our assistant builds workflow automations from a plain-English request. Changes to its instructions used to be judged by reading a few outputs. I wrote an answer key and scored every change against it instead. One check went from 3 of 20 to 47 of 48.</p>
+              <p>Our assistant builds workflow automations from a plain-English request. I built a harness that runs a change to its instructions against an answer key with the real model, so the change is measured instead of eyeballed. One wording fix took a check from 3 of 20 to 47 of 48.</p>
               <p class="tags">LLM tool calling, evals, Python</p>
             </div>
           </li>
@@ -132,16 +131,6 @@
       </article>
 
       <p class="before">Before Concordia I led research and development for Mumbai MUN and the MPSTME MUN Society, 2022 to 2024.</p>
-    </section>
-
-    <section id="writing" class="c-doze" aria-labelledby="writing-h">
-      <div class="head"><h2 id="writing-h">Writing</h2><img class="doodle host" src="assets/crew/doze.webp" data-blink="assets/crew/doze-blink.webp" width="131" height="160" alt=""></div>
-      <ul class="list">
-        <li><h3 class="t">Why a lowercase filter skipped my partial index</h3><span class="date"><img class="zzz" src="assets/marks/zzz.webp" width="45" height="64" alt="">planned</span>
-          <p class="d">Reading a PostgreSQL query plan, with a demo schema you can run.</p></li>
-        <li><h3 class="t">Building AetherShell: a DSi that draws in AR</h3><span class="date"><img class="zzz" src="assets/marks/zzz.webp" width="45" height="64" alt="">planned</span>
-          <p class="d">UDP stylus streams, ARM9 lag, and getting a handheld past modern HTTPS.</p></li>
-      </ul>
     </section>
 
     <section id="projects" class="c-dash" aria-labelledby="projects-h">
