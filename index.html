@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=202612161728">
+<link rel="stylesheet" href="css/site.css?v=202612161759">
 <script>
   // Doodle mode: ?mode=doodle (or ?mode=retro) turns it on, ?mode=plain turns it off, and the choice is remembered.
   try {
@@ -32,7 +32,7 @@
     if (localStorage.getItem("mode") === "doodle") document.documentElement.classList.add("doodle-on");
   } catch (e) {}
 </script>
-<script src="js/site.js?v=202612161728" defer></script>
+<script src="js/site.js?v=202612161759" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -125,10 +125,9 @@
           <li class="story s-agent">
             <p class="short">I made the AI assistant stop guessing email addresses, and taught it to write Word, PowerPoint, PDF and Excel files.</p>
             <div class="full">
-              <p>The assistant can build automations from what someone types. I made it stop guessing email addresses it didn't have, and stop asking people things they'd already told it.</p>
-              <p>I also wrote test cases that prompt changes get checked against before they ship. One wording change took a check that mostly failed to one that almost always passes.</p>
-              <p>I taught it to write Word, PowerPoint, PDF and Excel files, and to remember what it learns. I noticed it was sending whole files again with every message, which made even a one-line question expensive, and stopped that. I also built tracking for what every AI call costs.</p>
-              <p>And I brought the assistant into Slack and Teams. Anything that would change a record waits for someone to approve it.</p>
+              <p>People describe an automation in plain words and the assistant builds it. It used to make up email addresses it didn't have and ask people things they'd already told it, so I fixed both. Prompt changes have to pass a set of test cases I wrote before they ship, and one fix took a check from failing most runs to passing nearly all of them.</p>
+              <p>I taught it to write Word, PowerPoint, PDF and Excel files and to remember what it learns, and brought it into Slack and Teams. Anything it does there that would change a record waits for someone to approve it.</p>
+              <p>It was resending whole files with every message, which made even a one-line question expensive. I stopped that, and built tracking for what each AI call costs.</p>
               <p class="tags">Python, LLM tool calling, evals, RAG</p>
             </div>
           </li>
