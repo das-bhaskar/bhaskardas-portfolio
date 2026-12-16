@@ -95,15 +95,56 @@
       <article class="job prose">
         <div class="job-top"><h3>SamSearch</h3><span class="date">Mar 2026 – now</span></div>
         <p class="role">Software Engineer, Montreal</p>
-        <p>SamSearch makes software for companies that bid on government contracts. I've worked on a lot of the product, mostly the CRM integrations and the AI assistant.</p>
+        <p>SamSearch makes software for companies that bid on government contracts. I work across most of the product, front end and back end, and I've made a little over 1,400 commits since I started.</p>
 
         <ul class="stories">
-          <li class="story s-sync">
-            <p class="short">I built the two-way sync between SamSearch and HubSpot, Salesforce and Pipedrive.</p>
+          <li class="story s-pipeline">
+            <p class="short">My first work was the board where teams track each contract they're going after, and I've kept building on it since.</p>
             <div class="full">
-              <p>I built the two-way sync between SamSearch and HubSpot, Salesforce and Pipedrive, so a deal moved in one shows up in the other. When Pipedrive deprecated its old API, I moved our connector to the new one.</p>
-              <p>While I was in there, I noticed that retrying a failed sync left the error showing even after it went through. I fixed that for all three.</p>
+              <p>My first work was the board where teams track each contract they're going after, with owners, sharing, tasks, comments and mentions. Since then I've added deal values and win odds, custom fields, and how long each contract spends in a stage, and redesigned its overview and task pages.</p>
+              <p>Early on I also moved company profiles from belonging to one person to belonging to the whole organisation, along with the scripts that moved everyone's existing data. Later I made it possible for one organisation to keep several company profiles.</p>
+              <p class="tags">React, TypeScript, FastAPI, PostgreSQL</p>
+            </div>
+          </li>
+          <li class="story s-sync">
+            <p class="short">I built the two-way sync with HubSpot, Salesforce, Pipedrive and Jira, and connected SamSearch to Google and Microsoft 365.</p>
+            <div class="full">
+              <p>I built the two-way sync between SamSearch and HubSpot, Salesforce and Pipedrive, so a deal moved in one shows up in the other. When Pipedrive deprecated its old API, I rebuilt our connector on the new one. I also built a two-way sync with Jira.</p>
+              <p>While I was in there, I noticed that retrying a failed sync left the error showing even after it went through. I fixed that for all three CRMs.</p>
+              <p>I also made SamSearch work as a CRM on its own, with contacts, companies and email threads on each record, and connected it to Google Drive, Gmail and Calendar, and to Outlook, OneDrive and Teams.</p>
               <p class="tags">Python, FastAPI, OAuth 2.0, webhooks</p>
+            </div>
+          </li>
+          <li class="story s-auto">
+            <p class="short">Since September I've been responsible for the automations interface, where people build workflows on a canvas or have the AI assistant build them.</p>
+            <div class="full">
+              <p>In September I took over the automations interface, where people build workflows on a canvas or have the AI assistant build one for them. I redesigned how each step is edited, and added undo and redo and a live view of a workflow as it runs. There was no way to change what starts a workflow, so I added one.</p>
+              <p>On the back end, I made email steps send only from the creator's own mailbox and only to people in their organisation. Before the release I stress-tested the engine that runs automations, fixed what turned up, and ran the release checks.</p>
+              <p class="tags">React, TypeScript, React Flow, Python</p>
+            </div>
+          </li>
+          <li class="story s-agent">
+            <p class="short">I made the AI assistant stop guessing email addresses, and taught it to write Word, PowerPoint, PDF and Excel files.</p>
+            <div class="full">
+              <p>The assistant can build automations from what someone types. I made it stop guessing email addresses it didn't have, and stop asking people things they'd already told it.</p>
+              <p>I also wrote test cases that prompt changes get checked against before they ship. One wording change took a check that mostly failed to one that almost always passes.</p>
+              <p>I taught it to write Word, PowerPoint, PDF and Excel files, and to remember what it learns. I noticed it was sending whole files again with every message, which made even a one-line question expensive, and stopped that. I also built tracking for what every AI call costs.</p>
+              <p>And I brought the assistant into Slack and Teams. Anything that would change a record waits for someone to approve it.</p>
+              <p class="tags">Python, LLM tool calling, evals, RAG</p>
+            </div>
+          </li>
+          <li class="story s-search">
+            <p class="short">I made search stop showing weak matches, and set up blind tests to check recommendation changes.</p>
+            <div class="full">
+              <p>Vector search always returns something, even for a nonsense query, so I added a cutoff below which results aren't shown. For recommendations, I set up blind tests where results are scored without knowing which version produced them, so we can tell whether a change actually helps.</p>
+              <p class="tags">Elasticsearch, vector search</p>
+            </div>
+          </li>
+          <li class="story s-report">
+            <p class="short">I built the reporting. People drag charts onto their own dashboards and can click any chart to see the records behind it.</p>
+            <div class="full">
+              <p>I built the reporting. People drag charts onto their own dashboards, and clicking a chart shows the records behind it. It all runs on one query engine over more than 20 datasets.</p>
+              <p class="tags">React, SQL</p>
             </div>
           </li>
           <li class="story s-scan">
@@ -113,19 +154,12 @@
               <p class="tags">PostgreSQL, query plans, partial indexes</p>
             </div>
           </li>
-          <li class="story s-agent">
-            <p class="short">I made the AI assistant stop guessing email addresses and stop asking people things they'd already told it.</p>
+          <li class="story s-bugs">
+            <p class="short">I do a lot of the bug hunting, and write test plans that people who don't code can follow.</p>
             <div class="full">
-              <p>The assistant builds workflow automations from what someone types. I made it stop guessing email addresses it didn't have, and stop asking people things they'd already told it.</p>
-              <p>I also wrote test cases that prompt changes get checked against before they ship. One wording change took a check that mostly failed to one that almost always passes.</p>
-              <p>I also brought the assistant into Slack and Teams. Anything that would change a record waits for someone to approve it.</p>
-              <p class="tags">Python, LLM tool calling, evals</p>
-            </div>
-          </li>
-          <li class="story s-report">
-            <p class="short">I built the reporting. People drag charts onto their own dashboards and can click any chart to see the records behind it.</p>
-            <div class="full">
-              <p>I built the reporting. People drag charts onto their own dashboards, and clicking a chart shows the records behind it. It all runs on one query engine over more than 20 datasets.</p>
+              <p>Early on I did a big cleanup of the error reports in both the app and the backend, and I've gone back through them in batches since. For each fix I show the bug happening first and gone after.</p>
+              <p>I also write the step-by-step test plans our testers follow, so someone who doesn't code can check a feature.</p>
+              <p class="tags">Sentry</p>
             </div>
           </li>
         </ul>
@@ -173,7 +207,7 @@
       <div class="head"><h2 id="skills-h">Skills</h2><img class="doodle host" src="assets/crew/tock.webp" data-blink="assets/crew/tock-blink.webp" width="160" height="146" alt=""></div>
       <dl>
         <div><dt>Languages</dt><dd>Python, TypeScript, Java, Kotlin, Swift, C, C++, SQL</dd></div>
-        <div><dt>Backend and data</dt><dd>FastAPI, Spring Boot, PostgreSQL, Redis, OAuth 2.0, webhooks, Docker</dd></div>
+        <div><dt>Backend and data</dt><dd>FastAPI, Spring Boot, PostgreSQL, Redis, Elasticsearch, OAuth 2.0, webhooks, Docker</dd></div>
         <div><dt>Apps</dt><dd>React, Jetpack Compose, SwiftUI, ARKit</dd></div>
         <div><dt>AI</dt><dd>LLM tool calling, evals, RAG, speech-to-text, speaker diarization</dd></div>
         <div><dt>Testing and CI</dt><dd>JUnit, GitHub Actions, SonarQube</dd></div>
