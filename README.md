@@ -16,7 +16,7 @@ A single static page with no build step. GitHub Pages serves the repository as i
 | `sitemap.xml` | One URL. Update `lastmod` when the page changes. |
 | `assets/resume/Bhaskar_Das_Resume.pdf` | The resume. |
 | `assets/crew/`, `assets/marks/`, `assets/fonts/crew-print.otf` | Bhaskar's own drawings and handwriting typeface. |
-| `assets/og.png`, `assets/icons/` | Share image and favicons, made from the drawings and the typeface. |
+| `assets/og.png`, `assets/icons/` | Share image (the crew and his handwriting) and favicons (Peek). |
 
 ## Updating the resume
 
