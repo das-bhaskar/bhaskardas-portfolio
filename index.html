@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhaskar Das, software engineer</title>
-<meta name="description" content="Bhaskar Das is a software engineer at SamSearch in Montreal, building integrations and AI agent features. Software Engineering at Concordia, graduating May 2027.">
+<meta name="description" content="Bhaskar Das is a software engineer at SamSearch in Montreal, working on CRM sync, reporting and the assistant. Software Engineering at Concordia, graduating May 2027.">
 <link rel="canonical" href="https://das-bhaskar.github.io/bhaskardas-portfolio/">
 <meta name="theme-color" content="#fcfcfc">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://das-bhaskar.github.io/bhaskardas-portfolio/">
 <meta property="og:title" content="Bhaskar Das, software engineer">
-<meta property="og:description" content="Software engineer at SamSearch in Montreal, building integrations and AI agent features. Graduating May 2027.">
+<meta property="og:description" content="Software engineer at SamSearch in Montreal. Software Engineering at Concordia, graduating May 2027.">
 <meta property="og:image" content="https://das-bhaskar.github.io/bhaskardas-portfolio/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@
       <img class="doodle doze" src="assets/crew/doze.webp" data-blink="assets/crew/doze-blink.webp" width="164" height="200" alt="">
     </div>
     <h1 class="name">Bhaskar Das</h1>
-    <p class="intro">I'm a software engineer at SamSearch in Montreal, where I build the integrations and AI agent features. <span class="grey">I'm studying Software Engineering at Concordia, graduating May 2027.</span></p>
+    <p class="intro">I'm a software engineer at SamSearch in Montreal. I tend to notice the small thing that's making something slow or wrong, and go fix it. <span class="grey">I'm studying Software Engineering at Concordia, graduating May 2027.</span></p>
     <nav aria-label="Sections">
       <ul class="nav">
         <li><a class="mk c-peek" href="#experience">Experience</a></li>
@@ -93,38 +93,47 @@
       </div>
 
       <article class="job prose">
-        <div class="job-top"><h3>SamSearch</h3><span class="date">2026 – now</span></div>
+        <div class="job-top"><h3>SamSearch</h3><span class="date">Mar 2026 – now</span></div>
         <p class="role">Software Engineer, Montreal</p>
-        <p>SamSearch is an AI startup that helps companies find and win government contracts. I've worked across most of the product, and most deeply on how it connects to the tools sales teams already use, and on the AI agent that builds their workflow automations.</p>
+        <p>SamSearch helps companies find and win government contracts. I've built its CRM sync, its reporting, and parts of its assistant. Most of what's below started with something small that didn't look right.</p>
 
         <ul class="stories">
           <li class="story s-sync">
-            <h4>Keeping two systems in sync without fighting each other</h4>
-            <p class="short">One sync layer that every CRM plugs into. Salesforce went live in September; Pipedrive was rebuilt on its v2 API in December.</p>
+            <h4>A Replay button that didn't clear anything</h4>
+            <p class="short">While moving Pipedrive off its deprecated API, I found that Replay never cleared a failed sync's warning, in any of our CRMs. Both fixes went live in December.</p>
             <div class="full">
-              <p>A deal created or moved on our pipeline board reaches the customer's CRM, and edits made there come back. HubSpot, Salesforce and Pipedrive all run on one provider-generic OAuth and sync layer that I built, which later also carried mail, calendar and cloud storage for Google and Microsoft.</p>
-              <p>A change that can't be applied is retried a few times, then set aside where a person can see it and replay it, instead of retrying forever. Salesforce went live for its first customer in September. Every Pipedrive call was on its deprecated v1 API, so I rebuilt that connector on v2, and it went live in December.</p>
+              <p>I built two-way CRM sync. A deal created or moved on our pipeline board reaches the customer's CRM, and edits made there come back. HubSpot, Salesforce and Pipedrive all run on one OAuth and sync layer I built, which later also carried Google and Microsoft mail, calendar and storage. Salesforce went live for its first customer in September.</p>
+              <p>A change that can't be applied is retried a few times, then set aside for a person to replay. When I rebuilt the Pipedrive connector, I noticed every call it made was on Pipedrive's deprecated v1 API, and that pressing Replay never cleared the "Needs attention" flag, in any of the CRMs. I moved Pipedrive to v2 and fixed Replay. Both went live in December.</p>
               <p class="tags">Python, FastAPI, OAuth 2.0, webhooks</p>
             </div>
           </li>
           <li class="story s-scan">
-            <h4>A 4-million-row scan hiding behind one filter</h4>
-            <p class="short">The AI activity log went from 8.45 s to 1.3 ms once PostgreSQL could use a 9,000-row partial index.</p>
+            <h4>An 8-second page with one bad filter</h4>
+            <p class="short">The AI activity log took 8.45 s to load. The query plan showed one filter forcing a 4-million-row scan. Now it takes 1.3 ms.</p>
             <div class="full">
-              <p>The AI activity log took 8.45 seconds to load. The query plan showed why: the filter lowercased a column, so no index could serve it and PostgreSQL scanned 4 million rows. I rewrote the filter as a predicate the planner can match and built a 9,000-row partial index for it, online, so writes never waited. It now returns in 1.3 ms.</p>
+              <p>The AI activity log took 8.45 seconds to load. Instead of guessing, I read the query plan: one filter lowercased a column, so PostgreSQL couldn't use an index and scanned 4 million rows. I rewrote the filter so the planner could match it, and built a 9,000-row partial index for it without blocking writes. The log now loads in 1.3 ms.</p>
               <p class="tags">PostgreSQL, EXPLAIN ANALYZE, partial indexes</p>
             </div>
           </li>
           <li class="story s-agent">
-            <h4>Measuring the AI agent instead of eyeballing it</h4>
-            <p class="short">Instruction changes are scored against an answer key; one wording fix took a check from 3 of 20 to 47 of 48.</p>
+            <h4>An assistant that made up recipients</h4>
+            <p class="short">I caught our assistant inventing email recipients and re-asking questions people had already answered. A wording fix I measured took one check from 3 of 20 to 47 of 48.</p>
             <div class="full">
-              <p>Our assistant builds workflow automations from a plain-English request. I built a harness that runs a change to its instructions against an answer key with the real model, so the change is measured instead of eyeballed. One wording fix took a check from 3 of 20 to 47 of 48.</p>
-              <p class="tags">LLM tool calling, evals, Python</p>
+              <p>Our assistant builds workflow automations from a plain-English request. Testing it, I caught it making up an email recipient when it didn't know who to send to, and asking people again for things they had already told it. I fixed both.</p>
+              <p>So that wording changes weren't judged by feel, I built a harness that runs them against an answer key with the real model. One fix took a check from 3 of 20 to 47 of 48.</p>
+              <p class="tags">Python, LLM tool calling, evals</p>
+            </div>
+          </li>
+          <li class="story s-slides">
+            <h4>Slides that ran off the slide</h4>
+            <p class="short">Generated decks had shapes hanging off the edge: content sized for a 13.3-inch slide on a 10-inch one. I fixed it and added a check that catches it.</p>
+            <div class="full">
+              <p>The assistant can write slide decks, and some came out with shapes hanging off the edge. The cause was a size mismatch: content laid out for a slide 13.3 inches wide, placed on one 10 inches wide. I fixed the guidance it writes from and added a check that flags anything outside the slide.</p>
+              <p class="tags">Python, document generation</p>
             </div>
           </li>
         </ul>
-        <p class="how">How I work: I write a short design doc, run AI coding agents in parallel, and don't merge until a test or a measurement shows the change works.</p>
+        <p class="how">How I work: I check before I trust. I read the query plan before guessing why a page is slow, check a spec against the real API before building on it, and don't call a fix done until I've seen it fail before and pass after.</p>
       </article>
 
       <article class="job jio">
