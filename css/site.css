@@ -172,7 +172,6 @@ h2 { font: 500 16px/1.65 var(--sans); color: var(--grey); margin: 0; }
 .job h3 { font: 500 16px/1.65 var(--sans); margin: 0; }
 .job .role { margin: 0 0 14px; color: var(--grey); }
 .job p { margin: 0 0 14px; }
-.job .how { margin: 28px 0 0; color: var(--grey); }
 .before { color: var(--grey); margin: 0; }
 
 /* The stories sit inside the job: indented behind a line that runs down from it. */
@@ -180,10 +179,9 @@ h2 { font: 500 16px/1.65 var(--sans); color: var(--grey); margin: 0; }
 .story { padding: 16px 0; border-top: 1px solid var(--line); }
 .story:first-child { border-top: 0; padding-top: 2px; }
 .story:last-child { padding-bottom: 2px; }
-.story h4 { font: 500 16px/1.65 var(--sans); margin: 0; }
-.story .short { margin: 2px 0 0; color: var(--grey); }
+.story .short { margin: 0; }
 .story .full { display: none; }
-.story .full p { margin: 6px 0 10px; }
+.story .full p { margin: 0 0 10px; }
 .story .full p:last-child { margin-bottom: 0; }
 .tags { font: 400 14px/1.6 var(--mono); color: var(--grey); }
 #experience:has(#d-full:checked) .story .short { display: none; }
@@ -258,7 +256,6 @@ dialog li kbd { flex: none; }
 .doodle-on h2 { font: 400 28px/1.1 var(--hand); color: var(--ink); transform: rotate(-1.5deg); transform-origin: left bottom; }
 .doodle-on .head { align-items: flex-end; }
 .doodle-on .job h3,
-.doodle-on .story h4,
 .doodle-on .list .t,
 .doodle-on dt { font: 400 21px/1.35 var(--hand); }
 .doodle-on .date,
@@ -292,17 +289,19 @@ dialog li kbd { flex: none; }
 }
 
 /* His marks, each next to what it means. */
-.doodle-on .how::before,
-.doodle-on .s-scan h4::after,
-.doodle-on .s-agent h4::after,
+.doodle-on .s-scan .short::after,
+.doodle-on .s-scan .full p:first-child::after,
+.doodle-on .s-agent .short::after,
+.doodle-on .s-agent .full p:first-child::after,
 .doodle-on .jio h3::after,
 .doodle-on .p-mudic .d::after,
 .doodle-on #projects .head::after {
   content: ""; display: inline-block; background: center / contain no-repeat;
 }
-.doodle-on .how::before { width: 18px; height: 28px; margin-right: 8px; vertical-align: -6px; background-image: url("../assets/marks/bulb.webp"); }
-.doodle-on .s-scan h4::after { width: 30px; height: 20px; margin-left: 10px; vertical-align: -2px; background-image: url("../assets/marks/speed.webp"); }
-.doodle-on .s-agent h4::after { width: 22px; height: 18px; margin-left: 8px; vertical-align: -1px; background-image: url("../assets/marks/tick.webp"); }
+.doodle-on .s-scan .short::after,
+.doodle-on .s-scan .full p:first-child::after { width: 30px; height: 20px; margin-left: 10px; vertical-align: -2px; background-image: url("../assets/marks/speed.webp"); }
+.doodle-on .s-agent .short::after,
+.doodle-on .s-agent .full p:first-child::after { width: 22px; height: 18px; margin-left: 8px; vertical-align: -1px; background-image: url("../assets/marks/tick.webp"); }
 .doodle-on .jio h3::after { width: 22px; height: 24px; margin-left: 8px; vertical-align: -4px; background-image: url("../assets/marks/notes.webp"); }
 .doodle-on .p-mudic .d::after { width: 46px; height: 24px; margin-left: 8px; vertical-align: -6px; background-image: url("../assets/marks/boom.webp"); }
 .doodle-on #projects .head::after { position: absolute; right: 50px; bottom: 0; width: 28px; height: 34px; background-image: url("../assets/marks/puff.webp"); }
