@@ -370,21 +370,11 @@ dialog li kbd { flex: none; }
 }
 
 /* His marks, each next to what it means. */
-.doodle-on .s-scan .short::after,
-.doodle-on .s-scan .full p:first-child::after,
-.doodle-on .s-agent .short::after,
-.doodle-on .s-agent .full p:first-child::after,
 .doodle-on .jio h3::after,
-.doodle-on .p-mudic .d::after,
 .doodle-on #projects .head::after {
   content: ""; display: inline-block; background: center / contain no-repeat;
 }
-.doodle-on .s-scan .short::after,
-.doodle-on .s-scan .full p:first-child::after { width: 30px; height: 20px; margin-left: 10px; vertical-align: -2px; background-image: url("../assets/marks/speed.webp"); }
-.doodle-on .s-agent .short::after,
-.doodle-on .s-agent .full p:first-child::after { width: 22px; height: 18px; margin-left: 8px; vertical-align: -1px; background-image: url("../assets/marks/tick.webp"); }
 .doodle-on .jio h3::after { width: 22px; height: 24px; margin-left: 8px; vertical-align: -4px; background-image: url("../assets/marks/notes.webp"); }
-.doodle-on .p-mudic .d::after { width: 46px; height: 24px; margin-left: 8px; vertical-align: -6px; background-image: url("../assets/marks/boom.webp"); }
 /* Dash runs left (his back leg kicks up on the right), so his dust sits on the right:
    low, small, cloud at his back foot and streaks trailing right. */
 .doodle-on #projects .head::after { position: absolute; right: -8px; bottom: -1px; width: 17px; height: 21px; transform: scaleX(-1) rotate(68deg); background-image: url("../assets/marks/puff.webp"); }

@@ -24,7 +24,7 @@ Replace `assets/resume/Bhaskar_Das_Resume.pdf` with a new file of the same name.
 
 ## Doodle mode
 
-An optional mode that turns the page into a notebook: dot-grid paper, titles and dates in Bhaskar's handwriting, rules drawn with his own pen stroke, his marks next to what they mean (speed lines, a tick, music notes, BOOM!!!, a puff of dust behind Dash), section characters that sway, and now and then a crew member walking along the bottom of the screen. It is off by default, has no sound, and its images load only once it is on.
+An optional mode that turns the page into a notebook: dot-grid paper, titles and dates in Bhaskar's handwriting, rules drawn with his own pen stroke, his marks next to what they mean (music notes by the speech work, a puff of dust behind Dash), section characters that sway, and now and then a crew member walking along the bottom of the screen. It is off by default, has no sound, and its images load only once it is on.
 
 - Turn it on with the "Doodle mode" button, the `D` key, the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) or `?mode=doodle`. `?mode=retro` also works.
 - Turn it off with the same controls or `?mode=plain`.
