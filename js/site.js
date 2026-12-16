@@ -66,8 +66,8 @@
   const crew = [
     { name: "buzz", flip: false },
     { name: "doze", flip: false },
-    { name: "nosh", flip: false },
-    { name: "peek", flip: true }, // Peek faces left in the drawing
+    { name: "nosh", flip: true }, // Nosh and Peek face left in the drawings,
+    { name: "peek", flip: true }, // and every walker heads right
   ];
   let walkTimer = 0;
   let walker = null; // { img, anim, step }
