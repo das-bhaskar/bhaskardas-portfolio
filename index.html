@@ -110,7 +110,6 @@
             <p class="short">I built the two-way sync with HubSpot, Salesforce, Pipedrive and Jira, and connected SamSearch to Google and Microsoft 365.</p>
             <div class="full">
               <p>I built the two-way sync between SamSearch and HubSpot, Salesforce and Pipedrive, so a deal moved in one shows up in the other. When Pipedrive deprecated its old API, I rebuilt our connector on the new one. I also built a two-way sync with Jira.</p>
-              <p>While I was in there, I noticed that retrying a failed sync left the error showing even after it went through. I fixed that for all three CRMs.</p>
               <p>I also made SamSearch work as a CRM on its own, with contacts, companies and email threads on each record, and connected it to Google Drive, Gmail and Calendar, and to Outlook, OneDrive and Teams.</p>
               <p class="tags">Python, FastAPI, OAuth 2.0, webhooks</p>
             </div>
@@ -155,11 +154,11 @@
             </div>
           </li>
           <li class="story s-bugs">
-            <p class="short">I do a lot of the bug hunting, and write test plans that people who don't code can follow.</p>
+            <p class="short">I've fixed a lot of bugs across the whole product, working through the error reports in batches.</p>
             <div class="full">
-              <p>Early on I did a big cleanup of the error reports in both the app and the backend, and I've gone back through them in batches since. For each fix I show the bug happening first and gone after.</p>
-              <p>I also write the step-by-step test plans our testers follow, so someone who doesn't code can check a feature.</p>
-              <p class="tags">Sentry</p>
+              <p>Early on I did a big cleanup of the error reports in both the app and the backend, and I've kept going back through them in batches since. The fixes run from syncs stuck retrying the same failed request to an alert email that crashed the code sending it. For each one I show the bug happening first and gone after.</p>
+              <p>I also write the test plans for new features.</p>
+              <p class="tags">Python, TypeScript, Sentry</p>
             </div>
           </li>
         </ul>
@@ -168,7 +167,11 @@
       <article class="job jio">
         <div class="job-top"><h3>Reliance Jio</h3><span class="date">May – Jul 2024</span></div>
         <p class="role">Software Engineering Intern, Speech Systems and AI, Mumbai</p>
-        <p>I built a tool that captions webcam recordings and labels who's speaking, telling voices apart with NVIDIA's TitaNet. The recordings were noisy and uneven, so before sending them to Whisper I boosted the volume only where someone was actually talking. The transcripts got a lot more reliable after that.</p>
+        <p>I built a pipeline that takes a webcam recording, works out who is speaking when, and writes captions with each speaker's name on them.</p>
+        <p>It cuts the audio into short overlapping windows, turns each one into a voice embedding with NVIDIA's TitaNet model, and clusters the windows by speaker. Each cluster is matched by cosine similarity against voices recorded ahead of time, so the captions name the person talking. Back-to-back windows from the same person are merged into one segment, and each segment goes to Whisper for the text.</p>
+        <p>The recordings were noisy and the volume was all over the place, which hurt Whisper's accuracy. I resampled everything to 16 kHz and boosted the volume 7 times, but only on the parts a voice activity detector marked as speech, so the noise in the quiet gaps didn't get louder too. The transcripts got much more reliable after that.</p>
+        <p>I also put a small web app on top, where you upload a video or audio file, read the labelled transcript with timestamps, and search it for a word.</p>
+        <p class="tags">Python, PyTorch, NVIDIA NeMo, Whisper, scikit-learn, Streamlit</p>
       </article>
 
       <p class="before">Before Concordia I was joint general secretary of MPSTME's MUN society in Mumbai, and represented India at Harvard WorldMUN in Taiwan.</p>
