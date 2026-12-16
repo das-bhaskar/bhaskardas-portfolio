@@ -80,6 +80,71 @@
     }, { passive: true });
   }
 
+  /* ---------- Stories: open one at a time ----------
+     Each short line becomes a button that unfolds its full story in place.
+     The Short / Full switch still opens or closes them all. */
+  const stories = [...document.querySelectorAll(".story")];
+  const fullMode = () => document.getElementById("d-full")?.checked;
+
+  const setOpen = (story, open, focus) => {
+    const btn = story.querySelector(".unfold");
+    const full = story.querySelector(".full");
+    if (!btn || story.classList.contains("open") === open) return;
+    const from = story.offsetHeight;
+    story.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    if (!still.matches && story.animate) {
+      const to = story.offsetHeight;
+      story.style.overflow = "hidden";
+      const anim = story.animate([{ height: `${from}px` }, { height: `${to}px` }],
+        { duration: 380, easing: "cubic-bezier(.2, .7, .2, 1)" });
+      anim.onfinish = anim.oncancel = () => { story.style.overflow = ""; };
+    }
+    if (focus) (open ? full : btn).focus({ preventScroll: true });
+  };
+
+  stories.forEach((story, i) => {
+    const short = story.querySelector(".short");
+    const full = story.querySelector(".full");
+    if (!short || !full) return;
+    full.id = full.id || `story-${i + 1}`;
+    full.tabIndex = -1;
+
+    // A span, not a <button>: browsers won't let a button flow inline with the text.
+    const btn = document.createElement("span");
+    btn.setAttribute("role", "button");
+    btn.tabIndex = 0;
+    btn.className = "unfold";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", full.id);
+    btn.append(...short.childNodes);
+    const more = document.createElement("span");
+    more.className = "more";
+    more.textContent = "more";
+    btn.append(more);
+    short.append(btn);
+    btn.addEventListener("click", () => setOpen(story, true, true));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(story, true, true); }
+    });
+
+    const fold = document.createElement("button");
+    fold.type = "button";
+    fold.className = "fold";
+    fold.textContent = "less";
+    fold.setAttribute("aria-controls", full.id);
+    (full.lastElementChild || full).append(fold);
+    fold.addEventListener("click", () => setOpen(story, false, true));
+  });
+
+  // Picking Short or Full resets any story opened on its own.
+  document.querySelectorAll('input[name="detail"]').forEach((r) => r.addEventListener("change", () => {
+    stories.forEach((s) => {
+      s.classList.remove("open");
+      s.querySelector(".unfold")?.setAttribute("aria-expanded", String(!!fullMode()));
+    });
+  }));
+
   /* ---------- Doodle mode ---------- */
   const doodleBtn = document.querySelector(".doodle-btn");
   const crew = [
