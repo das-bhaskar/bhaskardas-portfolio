@@ -1,0 +1,185 @@
+// Everything here is optional: the page reads the same with JavaScript off.
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+  };
+
+  /* ---------- The crew blinks now and then ---------- */
+  const blinkers = [];
+  document.querySelectorAll("img[data-blink]").forEach((img) => {
+    const open = img.getAttribute("src");
+    const shut = img.dataset.blink;
+    const blink = () => {
+      if (!document.hidden && !still.matches) {
+        img.setAttribute("src", shut);
+        setTimeout(() => img.setAttribute("src", open), 140);
+      }
+      setTimeout(blink, 2500 + Math.random() * 4000);
+    };
+    blinkers.push(() => {
+      new Image().src = shut; // warm the cache so the first blink doesn't flash
+      setTimeout(blink, 1500 + Math.random() * 3000);
+    });
+  });
+  addEventListener("load", () => blinkers.forEach((start) => start()), { once: true });
+
+  /* ---------- Mark the section you're reading ---------- */
+  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const sections = navLinks.map((a) => document.querySelector(a.hash)).filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    const setCurrent = (id) => navLinks.forEach((a) => {
+      if (a.hash === "#" + id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id); });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    sections.forEach((s) => io.observe(s));
+    // At the very bottom the last section may never cross the line.
+    addEventListener("scroll", () => {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) setCurrent(sections[sections.length - 1].id);
+    }, { passive: true });
+  }
+
+  /* ---------- Doodle mode ---------- */
+  const doodleBtn = document.querySelector(".doodle-btn");
+  const crew = [
+    { name: "buzz", flip: false },
+    { name: "doze", flip: false },
+    { name: "nosh", flip: false },
+    { name: "peek", flip: true }, // Peek faces left in the drawing
+  ];
+  let walkTimer = 0;
+  let walker = null; // { img, anim, step }
+
+  const stopWalking = () => {
+    clearTimeout(walkTimer);
+    if (walker) {
+      const { img, anim, step } = walker;
+      walker = null;
+      anim.onfinish = anim.oncancel = null;
+      anim.cancel();
+      clearInterval(step);
+      img.remove();
+    }
+  };
+
+  const walk = () => {
+    stopWalking();
+    if (!root.classList.contains("doodle-on") || still.matches) return;
+    if (document.hidden) { walkTimer = setTimeout(walk, 8000); return; }
+    const who = crew[Math.floor(Math.random() * crew.length)];
+    const frames = [1, 2].map((n) => `assets/crew/${who.name}-walk-${n}.webp`);
+    frames.forEach((f) => { new Image().src = f; });
+    const img = document.createElement("img");
+    img.className = "walker";
+    img.alt = "";
+    img.src = frames[0];
+    img.setAttribute("aria-hidden", "true");
+    document.body.append(img);
+
+    let i = 0;
+    const step = setInterval(() => { i ^= 1; img.src = frames[i]; }, 220);
+    const flip = who.flip ? " scaleX(-1)" : "";
+    const width = innerWidth;
+    const anim = img.animate(
+      [{ transform: `translateX(-90px)${flip}` }, { transform: `translateX(${width + 90}px)${flip}` }],
+      { duration: Math.max(9000, width * 11), easing: "linear" }
+    );
+    walker = { img, anim, step };
+    anim.onfinish = () => {
+      stopWalking();
+      walkTimer = setTimeout(walk, 14000 + Math.random() * 16000);
+    };
+  };
+
+  const setDoodle = (on) => {
+    root.classList.toggle("doodle-on", on);
+    store.set("mode", on ? "doodle" : null);
+    if (doodleBtn) doodleBtn.setAttribute("aria-pressed", String(on));
+    stopWalking();
+    if (on) walkTimer = setTimeout(walk, 1200);
+  };
+
+  if (doodleBtn) {
+    doodleBtn.hidden = false;
+    doodleBtn.setAttribute("aria-pressed", String(root.classList.contains("doodle-on")));
+    doodleBtn.addEventListener("click", () => setDoodle(!root.classList.contains("doodle-on")));
+  }
+  if (root.classList.contains("doodle-on")) walkTimer = setTimeout(walk, 1500);
+
+  /* ---------- Keyboard shortcuts ---------- */
+  const dialog = document.getElementById("keys");
+  const keysBtn = document.querySelector(".keys-btn");
+  const keysToggle = document.querySelector(".keys-toggle");
+  let keysOn = store.get("keys") !== "off";
+
+  const showKeysState = () => {
+    if (keysToggle) keysToggle.textContent = keysOn ? "Turn shortcuts off" : "Turn shortcuts on";
+  };
+  const openKeys = () => {
+    if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+  };
+
+  if (dialog && typeof dialog.showModal === "function") {
+    if (keysBtn) {
+      keysBtn.hidden = false;
+      keysBtn.addEventListener("click", openKeys);
+    }
+    showKeysState();
+    keysToggle.addEventListener("click", () => {
+      keysOn = !keysOn;
+      store.set("keys", keysOn ? null : "off");
+      showKeysState();
+    });
+    // A click on the backdrop, outside the box, closes it.
+    dialog.addEventListener("click", (e) => {
+      const r = dialog.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (e.target === dialog && !inside && e.detail > 0) dialog.close();
+    });
+  }
+
+  const typing = (el) =>
+    el instanceof HTMLElement &&
+    (el.isContentEditable || el.matches("textarea, select, input:not([type=radio]):not([type=checkbox]):not([type=button])"));
+
+  const pick = (id) => {
+    const radio = document.getElementById(id);
+    if (radio && !radio.checked) {
+      radio.checked = true;
+      radio.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  };
+
+  // Up up down down left right left right B A
+  const konami = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+  let progress = 0;
+
+  addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.repeat || typing(e.target)) return;
+    const key = e.key.toLowerCase();
+
+    progress = key === konami[progress] ? progress + 1 : key === konami[0] ? 1 : 0;
+    if (progress === konami.length) {
+      progress = 0;
+      setDoodle(!root.classList.contains("doodle-on"));
+      return;
+    }
+
+    if (!keysOn || (dialog && dialog.open)) return;
+    if (key === "?" || (e.code === "Slash" && e.shiftKey)) { e.preventDefault(); openKeys(); return; }
+    if (e.shiftKey) return;
+
+    const link = document.querySelector(`a[data-key="${CSS.escape(key)}"]`);
+    if (link) { link.click(); return; }
+    if (key === "s") pick("d-short");
+    else if (key === "f") pick("d-full");
+    else if (key === "d") setDoodle(!root.classList.contains("doodle-on"));
+  });
+})();
