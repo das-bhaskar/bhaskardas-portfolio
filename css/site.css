@@ -175,9 +175,11 @@ h2 { font: 500 16px/1.65 var(--sans); color: var(--grey); margin: 0; }
 .job .how { margin: 28px 0 0; color: var(--grey); }
 .before { color: var(--grey); margin: 0; }
 
-.stories { list-style: none; margin: 28px 0 0; padding: 0; }
-.story { padding: 18px 0; border-top: 1px solid var(--line); }
-.story:last-child { border-bottom: 1px solid var(--line); }
+/* The stories sit inside the job: indented behind a line that runs down from it. */
+.stories { list-style: none; margin: 22px 0 0; padding: 0 0 0 22px; border-left: 2px solid #dedede; }
+.story { padding: 16px 0; border-top: 1px solid var(--line); }
+.story:first-child { border-top: 0; padding-top: 2px; }
+.story:last-child { padding-bottom: 2px; }
 .story h4 { font: 500 16px/1.65 var(--sans); margin: 0; }
 .story .short { margin: 2px 0 0; color: var(--grey); }
 .story .full { display: none; }
@@ -261,7 +263,7 @@ dialog li kbd { flex: none; }
 .doodle-on .date,
 .doodle-on .mode { font: 400 17px/1.5 var(--hand); }
 
-/* Rules drawn with the top and bottom strokes of his hand-drawn box. */
+/* Rules drawn with the strokes of his hand-drawn box. */
 .doodle-on .story,
 .doodle-on .list > li,
 .doodle-on dl div {
@@ -273,6 +275,15 @@ dialog li kbd { flex: none; }
 .doodle-on dl div:last-child {
   border-bottom: 3px solid transparent;
   border-image: url("../assets/marks/box.webp") 22 0 22 0 / 3px 0 3px 0 stretch;
+}
+.doodle-on .stories {
+  border-left: 3px solid transparent;
+  border-image: url("../assets/marks/box.webp") 0 0 0 22 / 0 0 0 3px stretch;
+}
+.doodle-on .story:first-child { border-top: 0; border-image: none; }
+.doodle-on .story:last-child {
+  border-bottom: 0;
+  border-image: url("../assets/marks/box.webp") 22 0 0 0 / 3px 0 0 0 stretch;
 }
 .doodle-on .contact .head {
   border-bottom: 3px solid transparent;
@@ -319,6 +330,7 @@ dialog li kbd { flex: none; }
   section { margin-bottom: 72px; }
   .head { flex-wrap: wrap; }
   dl div { grid-template-columns: 1fr; gap: 0; }
+  .stories { padding-left: 16px; }
 }
 @media (max-width: 420px) {
   .pointer { display: none; }
