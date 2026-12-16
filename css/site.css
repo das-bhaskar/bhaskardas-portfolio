@@ -243,15 +243,65 @@ dialog li kbd { flex: none; }
 .dialog-foot .plain-btn { color: var(--grey); }
 @media (hover: hover) { .dialog-foot .plain-btn:hover { color: var(--ink); } }
 
-/* ---------- Doodle mode (optional, off by default) ---------- */
-.doodle-on h2 { font: 400 26px/1.1 var(--hand); color: var(--ink); letter-spacing: .01em; }
-.doodle-on .head { align-items: flex-end; }
-.doodle-on .name { font: 400 30px/1.1 var(--hand); margin-bottom: 2px; }
-.doodle-on .name::after {
-  content: ""; display: block; width: 96px; height: 13px; margin: 6px 0 14px 0;
-  background: url("../assets/marks/squiggle.webp") left center / 100% 100% no-repeat;
+/* ---------- Doodle mode (optional, off by default) ----------
+   A notebook page: dot-grid paper, titles in Bhaskar's handwriting, rules drawn
+   with his own pen stroke, and his marks next to the things they belong to.
+   Everything here loads only once the mode is on. */
+.doodle-on body {
+  background-image: radial-gradient(circle at 1px 1px, #d9d9d9 1px, transparent 1.5px);
+  background-size: 24px 24px;
 }
-.doodle-on .story h4, .doodle-on .job h3 { letter-spacing: 0; }
+.doodle-on .name { font: 400 32px/1.1 var(--hand); margin-bottom: 14px; }
+.doodle-on h2 { font: 400 28px/1.1 var(--hand); color: var(--ink); transform: rotate(-1.5deg); transform-origin: left bottom; }
+.doodle-on .head { align-items: flex-end; }
+.doodle-on .job h3,
+.doodle-on .story h4,
+.doodle-on .list .t,
+.doodle-on dt { font: 400 21px/1.35 var(--hand); }
+.doodle-on .date,
+.doodle-on .mode { font: 400 17px/1.5 var(--hand); }
+
+/* Rules drawn with the top and bottom strokes of his hand-drawn box. */
+.doodle-on .story,
+.doodle-on .list > li,
+.doodle-on dl div {
+  border-top: 3px solid transparent;
+  border-image: url("../assets/marks/box.webp") 22 0 0 0 / 3px 0 0 0 stretch;
+}
+.doodle-on .story:last-child,
+.doodle-on .list > li:last-child,
+.doodle-on dl div:last-child {
+  border-bottom: 3px solid transparent;
+  border-image: url("../assets/marks/box.webp") 22 0 22 0 / 3px 0 3px 0 stretch;
+}
+.doodle-on .contact .head {
+  border-bottom: 3px solid transparent;
+  border-image: url("../assets/marks/box.webp") 0 0 22 0 / 0 0 3px 0 stretch;
+}
+
+/* His marks, each next to what it means. */
+.doodle-on .how::before,
+.doodle-on .s-scan h4::after,
+.doodle-on .s-agent h4::after,
+.doodle-on .jio h3::after,
+.doodle-on .p-mudic .d::after,
+.doodle-on #projects .head::after {
+  content: ""; display: inline-block; background: center / contain no-repeat;
+}
+.doodle-on .how::before { width: 18px; height: 28px; margin-right: 8px; vertical-align: -6px; background-image: url("../assets/marks/bulb.webp"); }
+.doodle-on .s-scan h4::after { width: 30px; height: 20px; margin-left: 10px; vertical-align: -2px; background-image: url("../assets/marks/speed.webp"); }
+.doodle-on .s-agent h4::after { width: 22px; height: 18px; margin-left: 8px; vertical-align: -1px; background-image: url("../assets/marks/tick.webp"); }
+.doodle-on .jio h3::after { width: 22px; height: 24px; margin-left: 8px; vertical-align: -4px; background-image: url("../assets/marks/notes.webp"); }
+.doodle-on .p-mudic .d::after { width: 46px; height: 24px; margin-left: 8px; vertical-align: -6px; background-image: url("../assets/marks/boom.webp"); }
+.doodle-on #projects .head::after { position: absolute; right: 50px; bottom: 0; width: 28px; height: 34px; background-image: url("../assets/marks/puff.webp"); }
+
+/* The crew sways a little. */
+@keyframes sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg) translateY(-2px); } }
+.doodle-on .host { transform-origin: 50% 100%; animation: sway 2.6s ease-in-out infinite; }
+.doodle-on #projects .host { animation-duration: 1.1s; }
+.doodle-on #skills .host { animation-delay: -.8s; animation-duration: 3.1s; }
+.doodle-on #contact .host { animation-delay: -1.6s; }
+
 .walker {
   position: fixed; left: 0; bottom: 0; z-index: 10; height: 56px; width: auto;
   pointer-events: none; user-select: none; -webkit-user-select: none;
