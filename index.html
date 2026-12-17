@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=202612161728">
+<link rel="stylesheet" href="css/site.css?v=202612161854">
 <script>
   // Doodle mode: ?mode=doodle (or ?mode=retro) turns it on, ?mode=plain turns it off, and the choice is remembered.
   try {
@@ -32,7 +32,7 @@
     if (localStorage.getItem("mode") === "doodle") document.documentElement.classList.add("doodle-on");
   } catch (e) {}
 </script>
-<script src="js/site.js?v=202612161728" defer></script>
+<script src="js/site.js?v=202612161854" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -123,13 +123,12 @@
             </div>
           </li>
           <li class="story s-agent">
-            <p class="short">I made the AI assistant stop guessing email addresses, and taught it to write Word, PowerPoint, PDF and Excel files.</p>
+            <p class="short">I added guardrails and evaluation tests to the AI assistant, and built its document generation for Word, PowerPoint, PDF and Excel.</p>
             <div class="full">
-              <p>The assistant can build automations from what someone types. I made it stop guessing email addresses it didn't have, and stop asking people things they'd already told it.</p>
-              <p>I also wrote test cases that prompt changes get checked against before they ship. One wording change took a check that mostly failed to one that almost always passes.</p>
-              <p>I taught it to write Word, PowerPoint, PDF and Excel files, and to remember what it learns. I noticed it was sending whole files again with every message, which made even a one-line question expensive, and stopped that. I also built tracking for what every AI call costs.</p>
-              <p>And I brought the assistant into Slack and Teams. Anything that would change a record waits for someone to approve it.</p>
-              <p class="tags">Python, LLM tool calling, evals, RAG</p>
+              <p>The assistant builds workflow automations from plain-language requests. I added a guardrail that limits email recipients to addresses the user has provided, and changed its follow-up questions so it no longer asks for details already given. I also set up evaluation tests that every prompt change must pass before release. One change raised a check from failing most runs to passing nearly all of them.</p>
+              <p>I built document generation for Word, PowerPoint, PDF and Excel, memory that persists across conversations, and Slack and Teams integrations, where any action that would change a record requires approval.</p>
+              <p>I reduced token usage by stopping file contents from being resent with every message, and built per-call cost tracking for AI usage.</p>
+              <p class="tags">Python, LLM tool calling, guardrails, evals, RAG</p>
             </div>
           </li>
           <li class="story s-search">
