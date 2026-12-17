@@ -137,7 +137,6 @@ a:focus-visible, button:focus-visible, .mode input:focus-visible + label {
 .elsewhere a { font-weight: 500; }
 
 .bottom { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.updated { font-size: 14px; color: var(--grey); margin: 0; }
 .plain-btn {
   font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0;
   cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
@@ -145,7 +144,7 @@ a:focus-visible, button:focus-visible, .mode input:focus-visible + label {
 .doodle-btn { font: 400 18px/1 var(--hand); }
 .doodle-btn .box { position: relative; width: 20px; height: 20px; flex: none; }
 .doodle-btn .box img { position: absolute; inset: 0; width: 20px; height: 20px; }
-.doodle-btn .box .tick { width: 24px; height: auto; inset: -7px auto auto 2px; opacity: 0; transform: scale(.6); transition: opacity .15s ease-out, transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+.doodle-btn .box .tick { width: 30px; max-width: none; height: auto; inset: -8px auto auto 1px; opacity: 0; transform: scale(.6); transition: opacity .15s ease-out, transform .2s cubic-bezier(.3, 1.6, .5, 1); }
 .doodle-btn[aria-pressed="true"] .box .tick { opacity: 1; transform: none; }
 .keys-btn { font-size: 14px; color: var(--grey); }
 @media (hover: hover) { .keys-btn:hover { color: var(--ink); } }
