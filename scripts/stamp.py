@@ -3,10 +3,12 @@
 
 Run from anywhere:  python3 scripts/stamp.py
 
-It does the two things that are easy to forget:
-  1. gives css/site.css and js/site.js a new ?v= tag in index.html and 404.html,
+It does the things that are easy to forget:
+  1. gives the CSS and JS files a new ?v= tag in index.html and 404.html,
      so browsers fetch the new files instead of using cached ones;
-  2. sets <lastmod> in sitemap.xml to today.
+  2. sets <lastmod> in sitemap.xml to today;
+  3. sets the analytics release tag (data-tag) to today, so the dashboard can
+     compare visits before and after this change.
 """
 import datetime
 import pathlib
@@ -28,5 +30,6 @@ def edit(name, pattern, repl):
 
 
 for page in ("index.html", "404.html"):
-    edit(page, r"(site\.(?:css|js))\?v=\d+", rf"\1?v={version}")
+    edit(page, r"((?:site|stats)\.(?:css|js))\?v=\d+", rf"\1?v={version}")
+    edit(page, r'(data-tag=")[^"]*(")', rf"\g<1>{now:%Y-%m-%d}\g<2>")
 edit("sitemap.xml", r"<lastmod>[^<]*</lastmod>", f"<lastmod>{now:%Y-%m-%d}</lastmod>")

@@ -4,6 +4,7 @@
 
   const root = document.documentElement;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const track = (name, data) => { if (typeof window.track === "function") window.track(name, data); };
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
@@ -85,6 +86,13 @@
      The Short / Full switch still opens or closes them all. */
   const stories = [...document.querySelectorAll(".story")];
   const fullMode = () => document.getElementById("d-full")?.checked;
+  const opened = new Set();
+  const storyId = (story) => [...story.classList].find((c) => c.startsWith("s-"))?.slice(2);
+  const openStory = (story) => {
+    setOpen(story, true, true);
+    const id = storyId(story);
+    if (id && !opened.has(id)) { opened.add(id); track("story", { id }); }
+  };
 
   const setOpen = (story, open, focus) => {
     const btn = story.querySelector(".unfold");
@@ -123,9 +131,9 @@
     more.textContent = "more";
     btn.append(more);
     short.append(btn);
-    btn.addEventListener("click", () => setOpen(story, true, true));
+    btn.addEventListener("click", () => openStory(story));
     btn.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(story, true, true); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStory(story); }
     });
 
     const fold = document.createElement("button");
@@ -139,6 +147,7 @@
 
   // Picking Short or Full resets any story opened on its own.
   document.querySelectorAll('input[name="detail"]').forEach((r) => r.addEventListener("change", () => {
+    track("detail", { mode: r.value });
     stories.forEach((s) => {
       s.classList.remove("open");
       s.querySelector(".unfold")?.setAttribute("aria-expanded", String(!!fullMode()));
@@ -198,6 +207,7 @@
   };
 
   const setDoodle = (on) => {
+    if (on !== root.classList.contains("doodle-on")) track("doodle", { on: on ? "yes" : "no" });
     root.classList.toggle("doodle-on", on);
     store.set("mode", on ? "doodle" : null);
     if (doodleBtn) doodleBtn.setAttribute("aria-pressed", String(on));
@@ -222,7 +232,7 @@
     if (keysToggle) keysToggle.textContent = keysOn ? "Turn shortcuts off" : "Turn shortcuts on";
   };
   const openKeys = () => {
-    if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+    if (dialog && typeof dialog.showModal === "function" && !dialog.open) { dialog.showModal(); track("keys"); }
   };
 
   if (dialog && typeof dialog.showModal === "function") {
@@ -267,6 +277,7 @@
     progress = key === konami[progress] ? progress + 1 : key === konami[0] ? 1 : 0;
     if (progress === konami.length) {
       progress = 0;
+      track("konami");
       setDoodle(!root.classList.contains("doodle-on"));
       return;
     }
@@ -276,9 +287,11 @@
     if (e.shiftKey) return;
 
     const link = document.querySelector(`a[data-key="${CSS.escape(key)}"]`);
-    if (link) { link.click(); return; }
+    if (link) { track("shortcut", { key }); link.click(); return; }
+    if (!["s", "f", "d"].includes(key)) return;
+    track("shortcut", { key });
     if (key === "s") pick("d-short");
     else if (key === "f") pick("d-full");
-    else if (key === "d") setDoodle(!root.classList.contains("doodle-on"));
+    else setDoodle(!root.classList.contains("doodle-on"));
   });
 })();

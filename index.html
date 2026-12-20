@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=202612161917">
+<link rel="stylesheet" href="css/site.css?v=202612200028">
 <script>
   // Doodle mode: ?mode=doodle (or ?mode=retro) turns it on, ?mode=plain turns it off, and the choice is remembered.
   try {
@@ -31,8 +31,22 @@
     if (q === "plain" || q === "off") localStorage.removeItem("mode");
     if (localStorage.getItem("mode") === "doodle") document.documentElement.classList.add("doodle-on");
   } catch (e) {}
+  // Your own visits: ?me stops counting visits from this browser, ?me=off starts again.
+  try {
+    var p = new URLSearchParams(location.search);
+    if (p.has("me")) {
+      if (p.get("me") === "off") localStorage.removeItem("umami.disabled");
+      else localStorage.setItem("umami.disabled", "1");
+      sessionStorage.setItem("stats-me", p.get("me") === "off" ? "off" : "on");
+      p.delete("me");
+      history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash);
+    }
+  } catch (e) {}
 </script>
-<script src="js/site.js?v=202612161917" defer></script>
+<!-- Anonymous visit counts (Umami Cloud, no cookies). Only the live site sends anything. -->
+<script id="umami" defer src="https://cloud.umami.is/script.js" data-website-id="ed73a133-41bc-4c02-a77d-d85e373d5eac" data-domains="das-bhaskar.github.io" data-performance="true" data-errors="true" data-tag="2026-12-20"></script>
+<script src="js/stats.js?v=202612200028" defer></script>
+<script src="js/site.js?v=202612200028" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,18 +72,18 @@
     <p class="intro">I'm a software engineer at SamSearch in Montreal. <span class="grey">I'm studying Software Engineering at Concordia, graduating May 2027.</span></p>
     <nav aria-label="Sections">
       <ul class="nav">
-        <li><a class="mk c-peek" href="#experience">Experience</a></li>
-        <li><a class="mk c-dash" href="#projects">Projects</a></li>
-        <li><a class="mk c-tock" href="#skills">Skills</a></li>
-        <li><a class="mk c-nosh" href="#contact">Contact</a></li>
+        <li><a class="mk c-peek" href="#experience" data-t="nav to=experience">Experience</a></li>
+        <li><a class="mk c-dash" href="#projects" data-t="nav to=projects">Projects</a></li>
+        <li><a class="mk c-tock" href="#skills" data-t="nav to=skills">Skills</a></li>
+        <li><a class="mk c-nosh" href="#contact" data-t="nav to=contact">Contact</a></li>
       </ul>
     </nav>
     <ul class="elsewhere" aria-label="Elsewhere">
       <!-- To swap the resume, replace assets/resume/Bhaskar_Das_Resume.pdf (same name) or change this one link. -->
-      <li><a class="mk c-buzz on" href="assets/resume/Bhaskar_Das_Resume.pdf" target="_blank" rel="noopener" data-key="r">Resume (PDF)</a></li>
-      <li><a class="mk c-dash" href="https://github.com/das-bhaskar" target="_blank" rel="noopener" data-key="g">GitHub</a></li>
-      <li><a class="mk c-doze" href="https://www.linkedin.com/in/bhaskardasrj" target="_blank" rel="noopener" data-key="l">LinkedIn</a></li>
-      <li><a class="mk c-nosh" href="mailto:bhaskardasrj@gmail.com" data-key="e">Email</a></li>
+      <li><a class="mk c-buzz on" href="assets/resume/Bhaskar_Das_Resume.pdf" target="_blank" rel="noopener" data-key="r" data-t="resume">Resume (PDF)</a></li>
+      <li><a class="mk c-dash" href="https://github.com/das-bhaskar" target="_blank" rel="noopener" data-key="g" data-t="contact via=github">GitHub</a></li>
+      <li><a class="mk c-doze" href="https://www.linkedin.com/in/bhaskardasrj" target="_blank" rel="noopener" data-key="l" data-t="contact via=linkedin">LinkedIn</a></li>
+      <li><a class="mk c-nosh" href="mailto:bhaskardasrj@gmail.com" data-key="e" data-t="contact via=email">Email</a></li>
     </ul>
     <div class="bottom">
       <button class="plain-btn doodle-btn" type="button" aria-pressed="false" hidden>
@@ -197,15 +211,15 @@
       <div class="head"><h2 id="projects-h">Projects</h2><img class="doodle host" src="assets/crew/dash.webp" data-blink="assets/crew/dash-blink.webp" width="95" height="160" alt=""></div>
       <ul class="list prose">
         <li class="feature">
-          <a class="t mk" href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener">AetherShell</a><span class="date">2026 – now</span>
+          <a class="t mk" href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener" data-t="project id=aethershell">AetherShell</a><span class="date">2026 – now</span>
           <p class="role">Creator and Maintainer, open source</p>
           <p class="lede">Draw on a Nintendo DSi and your drawing comes alive in AR on your iPhone, as an animation pinned to a real surface in your room. <img class="mark star" src="assets/marks/star.webp" width="64" height="60" alt="">Featured on Hackaday.</p>
           <div class="media">
-            <a class="video" href="https://www.youtube.com/watch?v=I389PbAJmVE" target="_blank" rel="noopener" data-yt="I389PbAJmVE" data-title="AetherShell demo video" aria-label="Play the AetherShell demo video (YouTube)">
+            <a class="video" href="https://www.youtube.com/watch?v=I389PbAJmVE" target="_blank" rel="noopener" data-yt="I389PbAJmVE" data-title="AetherShell demo video" aria-label="Play the AetherShell demo video (YouTube)" data-t="video id=aethershell-demo">
               <img src="https://i.ytimg.com/vi_webp/I389PbAJmVE/maxresdefault.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
               <span class="play" aria-hidden="true"></span>
             </a>
-            <a class="press" href="https://hackaday.com/2026/01/25/augmented-reality-project-utilizes-the-ancient-nintendo-dsi/" target="_blank" rel="noopener">
+            <a class="press" href="https://hackaday.com/2026/01/25/augmented-reality-project-utilizes-the-ancient-nintendo-dsi/" target="_blank" rel="noopener" data-t="aether link=hackaday">
               <span class="press-src">Hackaday, January 2026</span>
               <span class="press-title">Augmented Reality Project Utilizes The Nintendo DSi</span>
               <span class="press-quote">“We love to see more.”</span>
@@ -241,17 +255,17 @@
               </div>
             </li>
           </ul>
-          <p class="links"><a href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener">Source on GitHub</a><a href="https://apps.apple.com/us/app/aethershell/id6757910723" target="_blank" rel="noopener">iPhone app</a><a href="https://github.com/das-bhaskar/AetherShell/releases/latest" target="_blank" rel="noopener">Download for macOS</a></p>
+          <p class="links"><a href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener" data-t="aether link=repo">Source on GitHub</a><a href="https://apps.apple.com/us/app/aethershell/id6757910723" target="_blank" rel="noopener" data-t="aether link=appstore">iPhone app</a><a href="https://github.com/das-bhaskar/AetherShell/releases/latest" target="_blank" rel="noopener" data-t="aether link=download">Download for macOS</a></p>
         </li>
-        <li><a class="t mk" href="https://github.com/das-bhaskar/Conco-ordinates" target="_blank" rel="noopener">Conco-ordinates</a><span class="date">2026</span>
+        <li><a class="t mk" href="https://github.com/das-bhaskar/Conco-ordinates" target="_blank" rel="noopener" data-t="project id=conco">Conco-ordinates</a><span class="date">2026</span>
           <p class="d">A campus navigation app for Concordia. I led the team of 12, built the indoor and outdoor routing myself, and tracked down the crashes that came from fast location updates.</p></li>
-        <li><a class="t mk" href="https://github.com/das-bhaskar/ShareCycle" target="_blank" rel="noopener">ShareCycle</a><span class="date">2025</span>
+        <li><a class="t mk" href="https://github.com/das-bhaskar/ShareCycle" target="_blank" rel="noopener" data-t="project id=sharecycle">ShareCycle</a><span class="date">2025</span>
           <p class="d">A bike-sharing app six of us built for a course. Riders rent and pay, and operators see usage so they can rebalance stations.</p></li>
-        <li><a class="t mk" href="https://github.com/Sebastian6547/SOEN341-MessagingApp" target="_blank" rel="noopener">Carrier Pigeon</a><span class="date">2025</span>
+        <li><a class="t mk" href="https://github.com/Sebastian6547/SOEN341-MessagingApp" target="_blank" rel="noopener" data-t="project id=pigeon">Carrier Pigeon</a><span class="date">2025</span>
           <p class="d">A team chat app with channels, direct messages and admin roles, built by six of us. I set up the CI.</p></li>
-        <li><a class="t mk" href="https://github.com/das-bhaskar/Mini-Redis" target="_blank" rel="noopener">TCP chat</a><span class="date">2025</span>
+        <li><a class="t mk" href="https://github.com/das-bhaskar/Mini-Redis" target="_blank" rel="noopener" data-t="project id=tcp">TCP chat</a><span class="date">2025</span>
           <p class="d">A chat client and server in C, over raw TCP sockets.</p></li>
-        <li><a class="t mk" href="https://github.com/das-bhaskar/Mudic" target="_blank" rel="noopener">Mudic</a><span class="date">2025</span>
+        <li><a class="t mk" href="https://github.com/das-bhaskar/Mudic" target="_blank" rel="noopener" data-t="project id=mudic">Mudic</a><span class="date">2025</span>
           <p class="d">A mood journal that writes you a haiku. Built in 36 hours at MLH AI Hackfest.</p></li>
       </ul>
     </section>
@@ -269,8 +283,8 @@
 
     <section id="contact" class="contact prose c-nosh" aria-labelledby="contact-h">
       <div class="head"><h2 id="contact-h">Contact</h2><img class="doodle host" src="assets/crew/nosh.webp" data-blink="assets/crew/nosh-blink.webp" width="131" height="160" alt=""></div>
-      <p>The best way to reach me is email, at <a href="mailto:bhaskardasrj@gmail.com">bhaskardasrj@gmail.com</a>. I'm also on <a href="https://www.linkedin.com/in/bhaskardasrj" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/das-bhaskar" target="_blank" rel="noopener">GitHub</a>.</p>
-      <p class="grey">Outside work, I make videos on my YouTube channel, <a href="https://www.youtube.com/@bhaskarcodes" target="_blank" rel="noopener">Bhaskar Codes</a>.<img class="mark heart" src="assets/marks/heart.webp" width="48" height="48" alt=""></p>
+      <p>The best way to reach me is email, at <a href="mailto:bhaskardasrj@gmail.com" data-t="contact via=email">bhaskardasrj@gmail.com</a>. I'm also on <a href="https://www.linkedin.com/in/bhaskardasrj" target="_blank" rel="noopener" data-t="contact via=linkedin">LinkedIn</a> and <a href="https://github.com/das-bhaskar" target="_blank" rel="noopener" data-t="contact via=github">GitHub</a>.</p>
+      <p class="grey">Outside work, I make videos on my YouTube channel, <a href="https://www.youtube.com/@bhaskarcodes" target="_blank" rel="noopener" data-t="contact via=youtube">Bhaskar Codes</a>.<img class="mark heart" src="assets/marks/heart.webp" width="48" height="48" alt=""></p>
       <p class="grey">Before Concordia, I <mark class="hl">represented India at Harvard WorldMUN</mark> in Taiwan.</p>
     </section>
   </main>
